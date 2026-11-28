@@ -1,0 +1,4 @@
+# Web framework that runs the ClubGuard pages
+flask>=3.0
+# Runs the  tests
+pytest>=8.0

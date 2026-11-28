@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <a href="{{ url_for('index') }}" class="text-green text-decoration-none fs-5 me-2">&larr;</a>
+  <span class="fw-bold fs-5 text-green">{% block title %}Check result{% endblock %}</span><br>
+  <span class="small text-secondary ms-4">Westeros RFC</span>
+{% endblock %}
+
+{% block content %}
+<!-- Risk level banner, colour depends on the risk -->
+{% if result.risk == "HIGH" %}
+  <div class="risk-high rounded p-3 mb-4 fw-bold">&#9888; HIGH RISK</div>
+{% elif result.risk == "MEDIUM" %}
+  <div class="risk-medium rounded p-3 mb-4 fw-bold">&#9888; MEDIUM RISK</div>
+{% else %}
+  <div class="risk-low rounded p-3 mb-4 fw-bold">&#10003; LOW RISK</div>
+{% endif %}
+
+<!-- The message that was checked -->
+<p class="fw-bold text-green mb-1">The message</p>
+<div class="bg-white border rounded p-3 mb-4">{{ message }}</div>
+
+<h2 class="fs-5 fw-bold text-green">Why we think so (reasons)</h2>
+
+<!-- Findings from the rule checker -->
+{% for finding in result.findings %}
+  <div class="bg-white border rounded p-3 mb-2">
+    <span class="tag">From your club profile</span>
+    {% if finding.rule == "sender_mismatch" %}
+      <p class="fw-bold text-green mt-2 mb-1">The sender doesn't match the club profile</p>
+    {% elif finding.rule == "unofficial_link" %}
+      <p class="fw-bold text-green mt-2 mb-1">Not how your club pays for things</p>
+    {% endif %}
+    <p class="small text-secondary mb-0">{{ finding.detail }}</p>
+  </div>
+{% endfor %}
+
+<!-- Reasons from the AI analyzer -->
+{% for reason in result.reasons %}
+  <div class="bg-white border rounded p-3 mb-2">
+    <span class="tag">AI analysis</span>
+    <p class="small text-secondary mt-2 mb-0">{{ reason }}</p>
+  </div>
+{% endfor %}
+
+<a href="{{ url_for('index') }}" class="btn btn-green w-100 py-2 fw-bold mt-3">Check another message</a>
+{% endblock %}

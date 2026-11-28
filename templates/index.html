@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="fw-bold text-green">{% block title %}Got a suspicious message?{% endblock %}</h1>
+<p class="text-secondary">Paste it below in the box. We'll check it against common scam techniques and your club's own details.</p>
+
+<form method="post" action="{{ url_for('check') }}">
+    <label for="message" class="form-label fw-bold text-green">The message</label>
+    <textarea name="message" id="message" class="form-control mb-3" rows="5" placeholder="Paste the message here..."></textarea>
+
+    <label for="sender" class="form-label fw-bold text-green">Sender number or email (optional)</label>
+    <input type="text" name="sender" id="sender" class="form-control mb-3" placeholder="Number or email address">
+
+    <button type="submit" class="btn btn-green w-100 py-2 fw-bold">Check this message</button>
+</form>
+
+{% if error %}
+  <div class="alert alert-danger mt-3">&#9888; {{ error }}</div>
+{% endif %}
+{% endblock %}

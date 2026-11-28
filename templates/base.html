@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} - ClubGuard</title>
+<!-- Bootstrap link -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- ClubGuard colours and styling from the D1 wireframes -->
+  <style>
+    body {
+      background-color: #e4e7df;
+    }
+
+    .phone {
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: #f6f7f2;
+    }
+
+    .text-green {
+      color: #1c3d33;
+    }
+
+    .btn-green {
+      background-color: #245c47;
+      color: #ffffff;
+    }
+
+    .btn-green:hover {
+      background-color: #1b4636;
+      color: #ffffff;
+    }
+
+    .tag {
+      font-size: 0.7em;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #245c47;
+      background-color: #e1ece5;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .risk-high {
+      color: #8a3a1c;
+      background-color: #fce8e0;
+    }
+
+    .risk-medium {
+      color: #7a5600;
+      background-color: #fcf2d6;
+    }
+
+    .risk-low {
+      color: #245c47;
+      background-color: #e1ece5;
+    }
+
+    .warning-text {
+      font-size: 0.8em;
+      color: #6c757d;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Narrow column so it looks like the phone screens in the wireframes -->
+<div class="phone mx-auto">
+
+  <header class="border-bottom px-4 py-3">
+    {% block header %}
+      <span class="fw-bold fs-5 text-green">&#128737; ClubGuard</span><br>
+      <span class="small text-secondary ms-4">Westeros RFC</span>
+    {% endblock %}
+  </header>
+
+  <main class="px-4 py-4">
+    {% block content %}{% endblock %}
+
+    <!-- Warning from the D1 risk table, shown on every page -->
+    <p class="warning-text mt-3">
+      AI isn't always right, so always contact the officer through their real number or email in the club before acting.
+      ClubGuard only sees what you paste into this form, not any other data on your phone.
+    </p>
+  </main>
+
+</div>
+
+</body>
+</html>
