@@ -40,7 +40,7 @@ The volunteer pastes the message into the text box and can add who sent it. This
 #### Windows:
 - python -m venv .venv
 - .venv\Scripts\activate
-- If PowerShell blocks the activate command, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first, then try again.
+- If PowerShell blocks the activate command, run Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass first, then try again.
 
 #### Mac / Linux:
 - python3 -m venv .venv
