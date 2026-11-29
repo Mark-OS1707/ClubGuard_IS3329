@@ -49,11 +49,12 @@ The volunteer pastes the message into the text box and can add who sent it. This
 4. Install the requirements 
 
 pip install -r requirements.txt
+
 5. Run the application
 
 python app.py
 
-6.	Access the application Open your browser and go to: http://127.0.0.1:5000 
+6.	Access the application: Open your browser and go to: http://127.0.0.1:5000 
 7.	To stop it: Press Ctrl+C in the terminal to stop it.
 
 No API key or .env file is needed for Deliverable 2, because the AI is mocked.
