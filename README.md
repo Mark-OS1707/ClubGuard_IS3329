@@ -70,7 +70,7 @@ No API key or .env file is needed for Deliverable 2, because the AI is mocked.
 - **Number:** 089 254 5555
 - **Expected Result:** The sender doesn't match the club profile
 
-### Testing
+### To test the application
 **Run tests:** pytest
 #### Tests
 - **test_club_profile.py:** 2 tests
