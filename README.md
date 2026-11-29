@@ -95,7 +95,7 @@ No API key or .env file is needed for Deliverable 2, because the AI is mocked.
 
 #### Groq documentation
 - **URL:** https://console.groq.com/docs/openai
-- **Used for: the base_url and model name in ai_analyzer/config.json (In Deliverable 3)
+- **Used for:** the base_url and model name in ai_analyzer/config.json (In Deliverable 3)
 
 #### KDnuggets - 5 Free LLM API Providers You Can Use in 2026
 - **URL:** https://www.kdnuggets.com/5-free-llm-api-providers-you-can-use-in-2026
