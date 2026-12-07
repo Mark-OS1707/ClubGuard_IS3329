@@ -1,10 +1,15 @@
 import pytest
 from app import app
+from ai_analyzer.llm_client import Mock
+import ai_analyzer.analyzer as analyzer
 
 # Set up a test client to make fake requests to the pages
 @pytest.fixture # Runs before each test that asks for client
-def client():
-    app.config["TESTING"] = True # Puts Flask in testing mode so errors show clearly
+def client(monkeypatch):
+    def mock_create_llm_client(config):  # A pretend version of create_llm_client that always gives back the mock
+        return Mock()
+    monkeypatch.setattr(analyzer, "create_llm_client", mock_create_llm_client)  # In analyzer.py file swap the real one for the pretend one so Groq is never called in tests
+    app.config["TESTING"] = True
     with app.test_client() as client: # A fake browser that can visit the pages without running the server
         yield client
 
