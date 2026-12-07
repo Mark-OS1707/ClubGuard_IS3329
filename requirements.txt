@@ -2,3 +2,7 @@
 flask>=3.0
 # Runs the  tests
 pytest>=8.0
+# Communicates with AI
+openai>=1.0
+# Reads the API key from the .env file
+python-dotenv>=1.0
