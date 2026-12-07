@@ -1,6 +1,9 @@
 from abc import ABC, abstractmethod
 import json
 from pathlib import Path
+import os
+from dotenv import load_dotenv
+from openai import OpenAI
 
 class Template_ai(ABC):  # The template every AI client must follow
     @abstractmethod # Compulsory
@@ -18,9 +21,24 @@ class Mock(Template_ai):  # Mock AI used in D2
             "risk": "Medium",
             "reasons": ["For now this is a mock reply and the real AI is connected in Deliverable 3"]
         })
-class Groq_client(Template_ai):  # The real AI that will be connected in D3 as Must Have feature
-    def ask(self, prompt):
-        raise NotImplementedError("The Groq client is connected in Deliverable 3.")
+class Groq_client(Template_ai):  # The proper AI
+    def __init__(self, config):  # Getting the settings from config.json file
+        load_dotenv()  # Reads the .env file and loads the API key inside it
+        api_key = os.getenv("GROQ_API_KEY")
+        if not api_key:  # If there is no API key in .env raise a value error
+            raise ValueError("GROQ API key is missing. Like shown in the .env.example file copy that to .env and add your own key that you have created.")
+        self.model = config["model"]  # Which AI model to use from config.json
+        self.temperature = config["temperature"]  # Low number to bring consistency to answers
+        self.client = OpenAI(api_key=api_key, base_url=config["base_url"], timeout=config["timeout"])  # Connects to Groq
+
+    def ask(self, prompt):  # Asks AI the question
+        response = self.client.chat.completions.create(
+            model=self.model,
+            messages=[{"role": "user", "content": prompt}],  # Sends the prompt
+            temperature=self.temperature,
+            response_format={"type": "json_object"},  # Asks Groq to reply in JSON structure
+        )
+        return response.choices[0].message.content  # Gives back just the AI's text reply
 
 config_file = Path(__file__).parent / "config.json" # finds config.json file
 def load_config(): # Reads the settings from the config.json file
@@ -31,5 +49,5 @@ def create_llm_client(config): # Decides which AI to use based on the provider i
     if config["provider"] == "mock":
         return Mock() # Ue the mock if the  config.json keys value is mock
     if config["provider"] == "groq":
-        return Groq_client() # Use the real AI if it says groq, this is for D3
+        return Groq_client(config)  # Use the real AI if it says groq
     raise ValueError(f"Unknown AI provider '{config['provider']}' in config.json.") # Anything else is an error
