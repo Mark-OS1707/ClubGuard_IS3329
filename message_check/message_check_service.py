@@ -16,7 +16,10 @@ def check_message(message, sender, club_id, llm = None):
                 "reasons": [],
                 "findings": findings,
                 "ai_available": False, }
-    return {"risk": ai_result["risk"], # Returns the combined result of risk, reasons and findings
-        "reasons": ai_result["reasons"],
-        "findings": findings,
-        "ai_available": True}
+    risk = ai_result["risk"]  # The AI's risk level
+    if findings and risk == "LOW":  # The rule checker found something but the AI says low
+        risk = "MEDIUM"  # Never lower than medium even if the AI was tricked
+    return {"risk": risk,  # Returns the combined result of risk, reasons and findings
+            "reasons": ai_result["reasons"],
+            "findings": findings,
+            "ai_available": True}
