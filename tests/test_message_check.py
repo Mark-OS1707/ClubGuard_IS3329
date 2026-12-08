@@ -1,5 +1,9 @@
 from message_check.message_check_service import check_message
-from ai_analyzer.llm_client import Mock
+from ai_analyzer.llm_client import Mock, Template_ai
+
+class Broken_ai(Template_ai): # A pretend AI that always fails like Groq timing out
+    def ask(self, prompt):
+        raise TimeoutError("AI is taking too long to answer")
 
 # The rule checker's findings and the AI's result are combined into one result
 def test_findings_and_ai_result_are_combined():
@@ -15,3 +19,23 @@ def test_genuine_message_has_no_findings():
     result = check_message("Hi there, it's Jonny. I am letting you know the meeting is Thursday", "082 252 4264", "westeros-rfc", llm=ai) # Message from Jonny's real number in the club profile
     assert result["risk"] == "LOW" # Checks the AI's risk level is in the result
     assert result["findings"] == [] # Checks there are no warnings from the rule checker
+
+# If the AI fails due to a timeout for example but the rule checker finds something the result is a medium risk level not a crash
+def test_ai_failure_with_findings_gives_medium_it_doesnt_crash():
+    result = check_message("Hi it's Jonny, can you buy some gift cards please?", "089 555 1234", "westeros-rfc", llm=Broken_ai()) # Scam message from an unknown number and the AI times out
+    assert result["risk"] == "MEDIUM" # Still a warning because the rule checker found the sender mismatch
+    assert result["ai_available"] is False
+    assert result["findings"][0]["rule"] == "sender_mismatch" # The rule checker's finding is still shown
+
+# If the AI fails and nothing was found, the result is NOT CHECKED, never LOW
+def test_ai_failure_with_no_findings_gives_not_checked():
+    result = check_message("Training is moved to 7pm on Thursday", "", "westeros-rfc", llm=Broken_ai()) # Normal message with no sender and the AI times out
+    assert result["risk"] == "NOT CHECKED" # Can't tell without the AI
+    assert result["risk"] != "LOW" # Never says low when it can't be sure
+
+# If the AI gives back a bad reply it's handled the same way and does not crash
+def test_bad_ai_reply_is_handled():
+    ai = Mock(reply="This is not JSON format") # The AI replies in the wrong format
+    result = check_message("Hi there, it's Jonny. The meeting is Thursday", "082 252 4264", "westeros-rfc", llm=ai)
+    assert result["risk"] == "NOT CHECKED" # The bad reply is treated as the AI being unavailable
+    assert result["ai_available"] is False
