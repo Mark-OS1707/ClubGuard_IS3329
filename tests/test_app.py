@@ -43,3 +43,10 @@ def test_AI_unavailable_shows_not_checked(client, monkeypatch):
     assert b"NOT CHECKED" in response.data
     assert b"The AI check is unavailable right now" in response.data
     assert b"LOW RISK" not in response.data
+
+# The AI's reasons are labelled as AI-generated so users know they may be wrong
+def test_ai_reasons_are_labelled_ai_generated(client):
+    response = client.post("/check", data={"message": "Training is moved to 7pm on Thursday", "sender": ""}) # Normal message the fixture's mock AI gives a reason
+    assert response.status_code == 200
+    assert b"AI-generated" in response.data
+    assert b"may be wrong" in response.data
