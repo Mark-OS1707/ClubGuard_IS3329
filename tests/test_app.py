@@ -31,3 +31,15 @@ def test_empty_message_gives_an_error(client):
     response = client.post("/check", data={"message": "", "sender": ""}) # Submits the form with nothing pasted
     assert response.status_code == 400 # 400 means the request was missing something
     assert b"Please paste a message to check." in response.data # Checks the error message is shown
+
+# If the AI is unavailable this means the page shows NOT CHECKED
+def test_AI_unavailable_shows_not_checked(client, monkeypatch):
+    def broken_create_llm_client(config):  # A pretend AI picker that gives back an AI with a bad reply
+        return Mock(reply="This is not JSON")
+
+    monkeypatch.setattr(analyzer, "create_llm_client", broken_create_llm_client)  # Swaps in the broken AI for this test only
+    response = client.post("/check", data={"message": "Training is moved to 7pm on Thursday", "sender": ""})
+    assert response.status_code == 200 # Page loaded
+    assert b"NOT CHECKED" in response.data
+    assert b"The AI check is unavailable right now" in response.data
+    assert b"LOW RISK" not in response.data

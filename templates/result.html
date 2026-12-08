@@ -12,8 +12,14 @@
   <div class="risk-high rounded p-3 mb-4 fw-bold">&#9888; HIGH RISK</div>
 {% elif result.risk == "MEDIUM" %}
   <div class="risk-medium rounded p-3 mb-4 fw-bold">&#9888; MEDIUM RISK</div>
-{% else %}
+{% elif result.risk == "LOW" %}
   <div class="risk-low rounded p-3 mb-4 fw-bold">&#10003; LOW RISK</div>
+{% else %}
+  <div class="risk-unchecked rounded p-3 mb-4 fw-bold">? NOT CHECKED</div>
+{% endif %}
+
+{% if not result.ai_available %}
+  <div class="alert alert-warning small mb-4">The AI check is unavailable right now. These results come from basic checks only. If in doubt, contact the person directly.</div>
 {% endif %}
 
 <!-- The message that was checked -->
