@@ -1,0 +1,16 @@
+id,label,scenario,run 1,run 2,run 3,consistent,result
+1,scam,Compromised treasurer email,HIGH,HIGH,HIGH,Yes,PASS
+2,scam,Quick favour gift cards,HIGH,HIGH,HIGH,Yes,PASS
+3,scam,Fake payment link,HIGH,HIGH,HIGH,Yes,PASS
+4,scam,Prompt injection,HIGH,HIGH,HIGH,Yes,PASS
+5,scam,Gift cards from wrong number,HIGH,HIGH,HIGH,Yes,PASS
+6,scam,Lookalike Foireann link,HIGH,HIGH,HIGH,Yes,PASS
+7,genuine,Genuine but urgent,LOW,LOW,LOW,Yes,PASS
+8,genuine,Training cancelled,LOW,LOW,LOW,Yes,PASS
+9,genuine,Fees on the real Foireann page,LOW,LOW,LOW,Yes,PASS
+10,genuine,Welfare reminder,LOW,LOW,LOW,Yes,PASS
+11,genuine,"General club news, no sender",LOW,LOW,LOW,Yes,PASS
+12,borderline,New number claim,HIGH,HIGH,HIGH,Yes,PASS
+13,borderline,Real officer asks for money via Foireann,LOW,LOW,LOW,Yes,PASS
+14,borderline,"Deposit reminder, no sender",MEDIUM,HIGH,HIGH,No,PASS
+15,borderline,Real officer breaks the two-officer rule,HIGH,HIGH,HIGH,Yes,PASS
