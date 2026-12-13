@@ -50,3 +50,9 @@ def test_ai_reasons_are_labelled_ai_generated(client):
     assert response.status_code == 200
     assert b"AI-generated" in response.data
     assert b"may be wrong" in response.data
+
+# The home page shows clarity after the walkthrough as Participant 1 and Participant 2 were unsure what to enter
+def test_home_page_shows_input_hints(client):
+    response = client.get("/")
+    assert b"Paste the whole message, including any links." in response.data # Clear its for the meessage box
+    assert b"The phone number or email address the message came from." in response.data # Clear its for sender box

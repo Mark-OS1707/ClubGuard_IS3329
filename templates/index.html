@@ -6,10 +6,12 @@
 
 <form method="post" action="{{ url_for('check') }}">
     <label for="message" class="form-label fw-bold text-green">The message</label>
-    <textarea name="message" id="message" class="form-control mb-3" rows="5" placeholder="Paste the message here..."></textarea>
+        <textarea name="message" id="message" class="form-control mb-1" rows="5" placeholder="Paste the message here..."></textarea>
+    <div class="form-text mb-3">Paste the whole message, including any links.</div>
 
     <label for="sender" class="form-label fw-bold text-green">Sender number or email (optional)</label>
-    <input type="text" name="sender" id="sender" class="form-control mb-3" placeholder="Number or email address">
+        <input type="text" name="sender" id="sender" class="form-control mb-1" placeholder="Number or email address">
+    <div class="form-text mb-3">The phone number or email address the message came from.</div>
 
     <button type="submit" class="btn btn-green w-100 py-2 fw-bold">Check this message</button>
 </form>
