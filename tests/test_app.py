@@ -43,6 +43,7 @@ def test_AI_unavailable_shows_not_checked(client, monkeypatch):
     assert b"NOT CHECKED" in response.data
     assert b"The AI check is unavailable right now" in response.data
     assert b"LOW RISK" not in response.data
+    assert b"Why we think so" not in response.data
 
 # The AI's reasons are labelled as AI-generated so users know they may be wrong
 def test_ai_reasons_are_labelled_ai_generated(client):
