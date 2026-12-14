@@ -10,7 +10,7 @@ class Template_ai(ABC):  # The template every AI client must follow
     def ask(self, prompt): # The rule is AI must have an ask that takes the prompt
         pass
 
-class Mock(Template_ai):  # Mock AI used in D2
+class Mock(Template_ai):  # Mock AI used in the tests so the real AI is never called
     def __init__(self, reply=None):  # a test can hand in its own reply
         self.reply = reply
 
@@ -19,8 +19,9 @@ class Mock(Template_ai):  # Mock AI used in D2
             return self.reply
         return json.dumps({  # Else use the normal reply
             "risk": "Medium",
-            "reasons": ["For now this is a mock reply and the real AI is connected in Deliverable 3"]
+            "reasons": ["This is a mock reply used in the automated tests so the real AI is not called"]
         })
+
 class Groq_client(Template_ai):  # The proper AI
     def __init__(self, config):  # Getting the settings from config.json file
         load_dotenv()  # Reads the .env file and loads the API key inside it

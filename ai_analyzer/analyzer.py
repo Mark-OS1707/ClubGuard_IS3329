@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from ai_analyzer.llm_client import load_config, create_llm_client
 
-analyser_folder = Path(__file__).parent  # The ai_analyzer folder this is where prompt.txt is
+analyser_folder = Path(__file__).parent  # The ai_analyzer folder, this is where prompt.txt is
 
 class Bad_response_from_the_AI(Exception):  # CReates an error when the AI answer is in the incorrect format
     pass
@@ -14,7 +14,6 @@ def build_prompt(message, profile, findings, config):  # Fills in the blanks in 
     officers = "" # Empty currently before the for loop
     for officer in profile["officers"]: # Looping through each officer in the club
         officers += f"- {officer['name']}, {officer['role']}, {officer['phone']}, {officer['email']}\n" # Adds for the officer
-
     payment_rules = "" # Empty currently before the for loop
     for rule in profile["payment_rules"]: # Looping through each payment rule in the club
         payment_rules += f"- {rule}\n" # Adding
@@ -38,7 +37,6 @@ def parse_reply(reply):  # Checks that the AI's reply is in the right format
         data = json.loads(reply)
     except json.JSONDecodeError:
         raise Bad_response_from_the_AI("The AI reply was not valid JSON.") # Incorrect format
-
     if not isinstance(data, dict):
         raise Bad_response_from_the_AI("The AI reply was not in the expected format.") # Incorrect format
 
