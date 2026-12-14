@@ -3,7 +3,12 @@ import re
 URL_PATTERN = re.compile(r"(https?://\S+|www\.\S+)", re.IGNORECASE) # Find links
 
 def normalise_phone_number_so_it_is_the_same(number):
-    return re.sub(r"\D", "", number or "") # Creating the form of phone numbers so that they are all in identical format
+    digits = re.sub(r"\D", "", number or "") # Keeps only the digits so spaces, brackets and dashes don't matter
+    if digits.startswith("00353"):
+        digits = "0" + digits[5:]
+    elif digits.startswith("353"):
+        digits = "0" + digits[3:]
+    return digits
 
 def find_officer_by_contact(sender, profile): # Function for comparing the sender to the club profile
     for officer_in_westeros in profile["officers"]: # A loop through all officers in westeros

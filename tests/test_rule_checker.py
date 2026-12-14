@@ -37,3 +37,15 @@ def test_real_officer_email_is_not_flagged():
     findings = check_rules("This is Leah, the fees are due Friday", profile,
                            "leahnelsondoherty628274556@gmail.com")
     assert findings == []
+
+# Leah's real number written with +353 is the same phone, so not to flag it
+def test_real_officer_number_with_353_is_not_flagged():
+    profile = get_profile("westeros-rfc") # loading the club details
+    findings = check_rules("Hi it's Leah, membership fees are open on the club's Foireann page", profile, "+353 82 999 8584")
+    assert findings == []
+
+# A wrong number written with +353 is still flagged
+def test_wrong_number_with_353_is_still_flagged():
+    profile = get_profile("westeros-rfc") # loading the club details
+    findings = check_rules("Hi it's Leah, can you buy some gift cards please?", profile, "+353 89 555 1234")
+    assert findings[0]["rule"] == "sender_mismatch"
